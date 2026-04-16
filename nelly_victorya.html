@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nelly Victorya - Luxury Fashion Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fafafa;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: #1a1a1a;
+            letter-spacing: 1px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            background-color: #f5f5f5;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background-color: white;
+            border-color: #1a1a1a;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px;
+        }
+
+        .icon-btn:hover {
+            color: #d4af37;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #d4af37;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            overflow-x: auto;
+        }
+
+        .nav-item {
+            padding: 15px 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: #d4af37;
+            border-bottom-color: #d4af37;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #ddd;
+            font-weight: 300;
+        }
+
+        .hero-btn {
+            background: linear-gradient(135deg, #d4af37, #c9a227);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-title {
+            font-size: 14px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid #ddd;
+            background-color: white;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #d4af37;
+            color: #d4af37;
+            background-color: #fafaf9;
+        }
+
+        .sort-dropdown {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            background-color: white;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Products Grid */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 50px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .wishlist-btn:hover {
+            background-color: #d4af37;
+            transform: scale(1.1);
+        }
+
+        .wishlist-btn.active {
+            background-color: #d4af37;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(135deg, #d4af37 0%, #f0e68c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-image.with-image {
+            background-color: transparent;
+            font-size: 0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-family: 'Times New Roman', serif;
+            font-size: 18px;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .product-price.old {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 10px;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            background-color: #d4af37;
+            color: #1a1a1a;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ddd;
+            padding: 60px 20px 30px;
+            margin-top: 50px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+
+        .footer-contact {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 13px;
+            color: #999;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #1a1a1a;
+        }
+
+        .close-btn {
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #d4af37;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        .item-price {
+            color: #d4af37;
+            font-weight: 600;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px 10px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #1a1a1a;
+            font-size: 16px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+        .remove-btn:hover {
+            color: #d4af37;
+        }
+
+        .cart-summary {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .summary-total {
+            font-family: 'Times New Roman', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-top: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background-color: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            background-color: #d4af37;
+            color: #1a1a1a;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .empty-cart-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-bar {
+                max-width: 100%;
+            }
+
+            .nav-container {
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Payment Form Styles */
+        .payment-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .payment-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .payment-summary {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .payment-summary .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .payment-summary .summary-total {
+            font-family: 'Times New Roman', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #d4af37;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #d4af37;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: rgba(26, 26, 26, 0.92);
+            color: white;
+            padding: 14px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 2000;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="logo">Nelly Victorya</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search products...">
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="showWishlist()">
+                    ❤️
+                    <span class="cart-count" id="wishlistCount">0</span>
+                </button>
+                <button class="icon-btn" onclick="toggleAccount()">👤</button>
+                <button class="icon-btn" onclick="openCart()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a class="nav-item active" onclick="filterByCategory('all')">All</a>
+            <a class="nav-item" onclick="filterByCategory('clothing')">Clothing</a>
+            <a class="nav-item" onclick="filterByCategory('accessories')">Accessories</a>
+            <a class="nav-item" onclick="filterByCategory('outerwear')">Outerwear</a>
+            <a class="nav-item" onclick="filterByCategory('shoes')">Shoes</a>
+            <a class="nav-item" onclick="filterByCategory('sale')">Sale</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>Summer Collection 2026</h1>
+            <p>Discover timeless elegance and modern style</p>
+            <button class="hero-btn" onclick="document.querySelector('.products-grid').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <span class="filter-title">Filter & Sort</span>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterByPrice('all')">All Prices</button>
+            <button class="filter-btn" onclick="filterByPrice('under100')">Under €100</button>
+            <button class="filter-btn" onclick="filterByPrice('100-200')">€100 - €200</button>
+            <button class="filter-btn" onclick="filterByPrice('above200')">Above €200</button>
+        </div>
+        <select class="sort-dropdown" onchange="sortProducts(this.value)">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="newest">Newest</option>
+        </select>
+    </div>
+
+    <!-- Products Container -->
+    <div class="container">
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal" onclick="if(event.target === this) closeCart()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <span class="close-btn" onclick="closeCart()">&times;</span>
+            </div>
+            <div id="cartItems"></div>
+            <div id="cartSummary" class="cart-summary" style="display: none;">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">€0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>€9.99</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="total">€0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal" onclick="if(event.target === this) closePayment()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Payment Details</h2>
+                <span class="close-btn" onclick="closePayment()">&times;</span>
+            </div>
+            <form id="paymentForm" onsubmit="processPayment(event)">
+                <div class="payment-section">
+                    <h3>Billing Information</h3>
+                    <div class="form-group">
+                        <label for="cardName">Name on Card</label>
+                        <input type="text" id="cardName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="cardEmail">Email</label>
+                        <input type="email" id="cardEmail" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="cardAddress">Billing Address</label>
+                        <input type="text" id="cardAddress" required placeholder="123 Main St">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cardCity">City</label>
+                            <input type="text" id="cardCity" required placeholder="New York">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardZip">ZIP Code</label>
+                            <input type="text" id="cardZip" required placeholder="10001">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-section">
+                    <h3>Card Information</h3>
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" required placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cardExpiry">Expiry Date</label>
+                            <input type="text" id="cardExpiry" required placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCVV">CVV</label>
+                            <input type="text" id="cardCVV" required placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="paymentSubtotal">€0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>€9.99</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span id="paymentTotal">€0.00</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="checkout-btn">Complete Payment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="accountModal" class="modal" onclick="if(event.target === this) closeAccount()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>My Account</h2>
+                <span class="close-btn" onclick="closeAccount()">&times;</span>
+            </div>
+            <div id="accountContent"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Sample products
+        const allProducts = [
+            {
+                id: 1,
+                name: 'Cashmere Turtleneck Sweater',
+                category: 'clothing',
+                price: 89.99,
+                oldPrice: null,
+                icon: '🧶',
+                image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&h=400&fit=crop'
+            },
+            {
+                id: 2,
+                name: 'High-Waisted Tailored Trousers',
+                category: 'clothing',
+                price: 79.99,
+                oldPrice: null,
+                icon: '👖',
+                image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400&h=400&fit=crop'
+            },
+            {
+                id: 3,
+                name: 'Elegant Evening Gown',
+                category: 'clothing',
+                price: 199.99,
+                oldPrice: null,
+                icon: '👗',
+                image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=400&fit=crop'
+            },
+            {
+                id: 4,
+                name: 'Silk Midi Dress',
+                category: 'clothing',
+                price: 129.99,
+                oldPrice: null,
+                icon: '👗',
+                image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&h=400&fit=crop'
+            },
+            {
+                id: 5,
+                name: 'Merino Wool Blazer',
+                category: 'outerwear',
+                price: 149.99,
+                oldPrice: null,
+                icon: '🧥',
+                image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=400&fit=crop'
+            },
+            {
+                id: 6,
+                name: 'Leather Biker Jacket',
+                category: 'outerwear',
+                price: 189.99,
+                oldPrice: null,
+                icon: '🖤',
+                image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=400&fit=crop'
+            },
+            {
+                id: 7,
+                name: 'Cashmere Wrap Coat',
+                category: 'outerwear',
+                price: 249.99,
+                oldPrice: null,
+                icon: '🧥',
+                image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400&h=400&fit=crop'
+            },
+            {
+                id: 8,
+                name: 'Silk Pashmina Scarf',
+                category: 'accessories',
+                price: 64.99,
+                oldPrice: null,
+                icon: '🧣',
+                image: 'https://images.unsplash.com/photo-1601762603339-fd61e28b698a?w=400&h=400&fit=crop'
+            },
+            {
+                id: 9,
+                name: 'Pearl Earrings Set',
+                category: 'accessories',
+                price: 89.99,
+                oldPrice: null,
+                icon: '💎',
+                image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=400&fit=crop'
+            },
+            {
+                id: 10,
+                name: 'Gold Chain Necklace',
+                category: 'accessories',
+                price: 119.99,
+                oldPrice: null,
+                icon: '📿',
+                image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=400&fit=crop'
+            },
+            {
+                id: 11,
+                name: 'Designer Sunglasses',
+                category: 'accessories',
+                price: 149.99,
+                oldPrice: null,
+                icon: '🕶️',
+                image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop'
+            },
+            {
+                id: 13,
+                name: 'Lace Blouse',
+                category: 'clothing',
+                price: 69.99,
+                oldPrice: null,
+                icon: '👚',
+                image: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=400&fit=crop'
+            },
+            {
+                id: 17,
+                name: 'Crystal Bracelet',
+                category: 'accessories',
+                price: 79.99,
+                oldPrice: null,
+                icon: '💍',
+                image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop'
+            },
+            {
+                id: 18,
+                name: 'Leather Belt',
+                category: 'accessories',
+                price: 49.99,
+                oldPrice: null,
+                icon: '🪢',
+                image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop'
+            },
+            {
+                id: 19,
+                name: 'Wide-Brim Hat',
+                category: 'accessories',
+                price: 59.99,
+                oldPrice: null,
+                icon: '👒',
+                image: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=400&fit=crop'
+            },
+            {
+                id: 20,
+                name: 'Chiffon Kimono',
+                category: 'outerwear',
+                price: 89.99,
+                oldPrice: null,
+                icon: '🧥',
+                image: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=400&h=400&fit=crop'
+            },
+            {
+                id: 21,
+                name: 'Classic Leather Loafers',
+                category: 'shoes',
+                price: 129.99,
+                oldPrice: null,
+                icon: '👞',
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=400&fit=crop'
+            },
+            {
+                id: 22,
+                name: 'Designer High Heels',
+                category: 'shoes',
+                price: 189.99,
+                oldPrice: null,
+                icon: '👠',
+                image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&h=400&fit=crop'
+            },
+            {
+                id: 23,
+                name: 'Ankle Boots',
+                category: 'shoes',
+                price: 159.99,
+                oldPrice: null,
+                icon: '🥾',
+                image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop'
+            },
+            {
+                id: 24,
+                name: 'Ballet Flats',
+                category: 'shoes',
+                price: 79.99,
+                oldPrice: null,
+                icon: '🩰',
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=400&fit=crop'
+            }
+        ];
+
+        let cart = [];
+        let wishlist = [];
+        let currentFilter = 'all';
+        let currentCategory = 'all';
+
+        // Initialize
+        function init() {
+            displayProducts(allProducts);
+            loadCartFromStorage();
+            loadWishlistFromStorage();
+            updateWishlistCount();
+        }
+
+        // Display products
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => {
+                const isLiked = wishlist.some(item => item.id === product.id);
+                return `
+                    <div class="product-card">
+                        <button class="wishlist-btn ${isLiked ? 'active' : ''}" onclick="toggleWishlist(event, ${product.id})">${isLiked ? '❤️' : '🤍'}</button>
+                        <div class="product-image ${product.image ? 'with-image' : ''}">
+                            ${product.image ? `<img src="${product.image}" alt="${product.name}">` : product.icon}
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">${product.category}</div>
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-price">
+                                ${product.oldPrice ? `<span class="old">€${product.oldPrice}</span>` : ''}
+                                €${product.price.toFixed(2)}
+                            </div>
+                            <button class="add-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+            let filtered = allProducts;
+            
+            if (category !== 'all') {
+                filtered = allProducts.filter(p => p.category === category);
+            }
+            
+            filterByPrice(currentFilter);
+            
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Filter by price
+        function filterByPrice(range) {
+            currentFilter = range;
+            let filtered = currentCategory === 'all' ? 
+                allProducts : 
+                allProducts.filter(p => p.category === currentCategory);
+            
+            if (range === 'under100') {
+                filtered = filtered.filter(p => p.price < 100);
+            } else if (range === '100-200') {
+                filtered = filtered.filter(p => p.price >= 100 && p.price <= 200);
+            } else if (range === 'above200') {
+                filtered = filtered.filter(p => p.price > 200);
+            }
+            
+            displayProducts(filtered);
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Sort products
+        function sortProducts(sortBy) {
+            let sorted = [...(currentCategory === 'all' ? allProducts : 
+                allProducts.filter(p => p.category === currentCategory))];
+            
+            if (sortBy === 'price-low') {
+                sorted.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-high') {
+                sorted.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'newest') {
+                sorted.reverse();
+            }
+            
+            displayProducts(sorted);
+            updateWishlistCount();
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+            }
+
+            saveCartToStorage();
+            updateCartCount();
+            showToast(`${product.name} lisatud ostukorvi`);
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // Update wishlist count
+        function updateWishlistCount() {
+            document.getElementById('wishlistCount').textContent = wishlist.length;
+        }
+
+        // Show wishlist
+        function showWishlist() {
+            if (wishlist.length === 0) {
+                alert('Your wishlist is empty! Click the ❤️ button on products to add them.');
+                return;
+            }
+            alert(`Wishlist (${wishlist.length} items):\n\n${wishlist.map(item => `• ${item.name} - €${item.price.toFixed(2)}`).join('\n')}`);
+        }
+
+        // Open cart
+        function openCart() {
+            displayCart();
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        // Close cart
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        // Display cart
+        function displayCart() {
+            const cartItemsDiv = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '<div class="empty-cart"><div class="empty-cart-icon">🛒</div><p>Your cart is empty</p></div>';
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            cartItemsDiv.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-price">€${item.price.toFixed(2)}</div>
+                    </div>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="decreaseQuantity(${item.id})">−</button>
+                        <span>${item.quantity}</span>
+                        <button class="qty-btn" onclick="increaseQuantity(${item.id})">+</button>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+                </div>
+            `).join('');
+
+            updateCartSummary();
+            cartSummary.style.display = 'block';
+        }
+
+        // Update cart summary
+        function updateCartSummary() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 9.99;
+            const total = subtotal + shipping;
+
+            document.getElementById('subtotal').textContent = '€' + subtotal.toFixed(2);
+            document.getElementById('total').textContent = '€' + total.toFixed(2);
+        }
+
+        // Quantity controls
+        function increaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity++;
+                saveCartToStorage();
+                displayCart();
+                updateCartCount();
+            }
+        }
+
+        function decreaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item && item.quantity > 1) {
+                item.quantity--;
+                saveCartToStorage();
+                displayCart();
+                updateCartCount();
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCartToStorage();
+            displayCart();
+            updateCartCount();
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 9.99;
+            const total = subtotal + shipping;
+
+            // Update payment modal totals
+            document.getElementById('paymentSubtotal').textContent = `€${subtotal.toFixed(2)}`;
+            document.getElementById('paymentTotal').textContent = `€${total.toFixed(2)}`;
+
+            // Show payment modal
+            document.getElementById('paymentModal').style.display = 'block';
+        }
+
+        // Payment modal functions
+        function closePayment() {
+            document.getElementById('paymentModal').style.display = 'none';
+            document.getElementById('paymentForm').reset();
+        }
+
+        function processPayment(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const cardName = document.getElementById('cardName').value;
+            const cardEmail = document.getElementById('cardEmail').value;
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const cardExpiry = document.getElementById('cardExpiry').value;
+            const cardCVV = document.getElementById('cardCVV').value;
+            
+            // Basic validation
+            if (!cardName || !cardEmail || !cardNumber || !cardExpiry || !cardCVV) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            if (cardNumber.length < 13 || cardNumber.length > 19) {
+                alert('Please enter a valid card number.');
+                return;
+            }
+            
+            if (!/^\d{2}\/\d{2}$/.test(cardExpiry)) {
+                alert('Please enter a valid expiry date (MM/YY).');
+                return;
+            }
+            
+            if (cardCVV.length < 3 || cardCVV.length > 4) {
+                alert('Please enter a valid CVV.');
+                return;
+            }
+            
+            // Simulate payment processing
+            alert(`Thank you for your order, ${cardName}!\n\nPayment processed successfully.\nYour order will be shipped within 2-3 business days.`);
+            
+            // Clear cart and close modals
+            cart = [];
+            saveCartToStorage();
+            updateCartCount();
+            closePayment();
+            closeCart();
+            displayProducts(allProducts);
+        }
+
+        // Card formatting functions
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\s/g, '').replace(/\D/g, '');
+            value = value.substring(0, 16);
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            input.value = value;
+        }
+
+        function formatExpiry(input) {
+            let value = input.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 4);
+                value = value.replace(/(\d{2})(\d{0,2})/, '$1/$2');
+            }
+            input.value = value;
+        }
+
+        // Storage
+        function saveCartToStorage() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function loadCartFromStorage() {
+            const saved = localStorage.getItem('cart');
+            if (saved) {
+                cart = JSON.parse(saved);
+                updateCartCount();
+            }
+        }
+
+        // Placeholder functions
+        function toggleWishlist(event, productId) {
+            event.stopPropagation();
+            const product = allProducts.find(p => p.id === productId);
+            const existingItem = wishlist.find(item => item.id === productId);
+
+            if (existingItem) {
+                wishlist = wishlist.filter(item => item.id !== productId);
+            } else {
+                wishlist.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price
+                });
+            }
+
+            saveWishlistToStorage();
+            displayProducts(currentCategory === 'all' ? allProducts : 
+                allProducts.filter(p => p.category === currentCategory));
+            updateWishlistCount();
+        }
+
+        function toggleAccount() {
+            const accountModal = document.getElementById('accountModal');
+            accountModal.style.display = 'block';
+            renderAccountContent(false);
+        }
+
+        function closeAccount() {
+            document.getElementById('accountModal').style.display = 'none';
+        }
+
+        function renderAccountContent(alwaysShowLogin = false) {
+            const accountContent = document.getElementById('accountContent');
+            const accountData = loadAccountFromStorage();
+            const savedCard = loadSavedCard();
+
+            if (alwaysShowLogin || !accountData || !accountData.email) {
+                accountContent.innerHTML = `
+                    <div class="account-section">
+                        <h3>Sign In</h3>
+                        <div class="account-form">
+                            <div>
+                                <label for="accountEmail">Email</label>
+                                <input type="email" id="accountEmail" placeholder="you@example.com" value="${accountData?.email || ''}" required>
+                            </div>
+                            <div>
+                                <label for="accountPassword">Password</label>
+                                <input type="password" id="accountPassword" placeholder="••••••••" required>
+                            </div>
+                            <div class="account-actions">
+                                <button type="button" class="checkout-btn" onclick="loginAccount()">Sign In</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            accountContent.innerHTML = `
+                <div class="account-section">
+                    <h3>Welcome back</h3>
+                    <p><strong>Email:</strong> ${accountData.email}</p>
+                    <div class="account-actions">
+                        <button type="button" class="checkout-btn" onclick="renderAccountContent(true)">Login Again</button>
+                        <button type="button" class="checkout-btn" onclick="logoutAccount()" style="background-color:#999;color:white;">Sign Out</button>
+                    </div>
+                </div>
+                <div class="account-section">
+                    <h3>Saved Card</h3>
+                    <div class="account-form">
+                        <div>
+                            <label for="savedCardNumber">Card Number</label>
+                            <input type="text" id="savedCardNumber" placeholder="1234 5678 9012 3456" value="${savedCard?.number || ''}">
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="savedCardExpiry">Expiry Date</label>
+                                <input type="text" id="savedCardExpiry" placeholder="MM/YY" value="${savedCard?.expiry || ''}">
+                            </div>
+                            <div>
+                                <label for="savedCardCVV">CVV</label>
+                                <input type="text" id="savedCardCVV" placeholder="123" value="${savedCard?.cvv || ''}">
+                            </div>
+                        </div>
+                        <div class="account-actions">
+                            <button type="button" class="checkout-btn" onclick="saveCardDetails()">Save Card</button>
+                        </div>
+                    </div>
+                    <div class="account-card">
+                        <p><strong>Saved card info is stored locally in your browser.</strong></p>
+                        <p>Only use this demo account for sample checkout in this site.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function loginAccount() {
+            const email = document.getElementById('accountEmail').value.trim();
+            const password = document.getElementById('accountPassword').value.trim();
+            if (!email || !password) {
+                alert('Please enter both email and password.');
+                return;
+            }
+            localStorage.setItem('fashionAccount', JSON.stringify({ email }));
+            alert('Signed in successfully.');
+            renderAccountContent();
+        }
+
+        function logoutAccount() {
+            localStorage.removeItem('fashionAccount');
+            renderAccountContent();
+        }
+
+        function saveCardDetails() {
+            const number = document.getElementById('savedCardNumber').value.replace(/\s/g, '');
+            const expiry = document.getElementById('savedCardExpiry').value.trim();
+            const cvv = document.getElementById('savedCardCVV').value.trim();
+
+            if (!number || !expiry || !cvv) {
+                alert('Please fill in all card details.');
+                return;
+            }
+            if (number.length < 13 || number.length > 19) {
+                alert('Please enter a valid card number.');
+                return;
+            }
+            localStorage.setItem('savedFashionCard', JSON.stringify({ number, expiry, cvv }));
+            alert('Card details saved locally.');
+        }
+
+        function loadAccountFromStorage() {
+            const data = localStorage.getItem('fashionAccount');
+            return data ? JSON.parse(data) : null;
+        }
+
+        function loadSavedCard() {
+            const data = localStorage.getItem('savedFashionCard');
+            return data ? JSON.parse(data) : null;
+        }
+
+        // Wishlist storage
+        function saveWishlistToStorage() {
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+        }
+
+        function loadWishlistFromStorage() {
+            const saved = localStorage.getItem('wishlist');
+            if (saved) {
+                wishlist = JSON.parse(saved);
+                updateWishlistCount();
+            }
+        }
+
+        window.addEventListener('load', init);
+    </script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Nelly Victorya</h3>
+                <p class="footer-contact">Nelly Victorya is your destination for luxury fashion and timeless elegance. We curate the finest collection of clothing, accessories, and footwear for the modern woman.</p>
+                <div class="social-icons">
+                    <a href="#">f</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">📷</a>
+                    <a href="#">in</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Customer Service</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Information</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <div class="footer-contact">
+                    <p>📧 info@nellyvictorya.com</p>
+                    <p>📞 +372 5866 9967</p>
+                    <p>📍 Merirahu 27</p>
+                    <p>⏰ Mon - Fri: 9AM - 6PM EST</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Nelly Victorya. All rights reserved.</span>
+            <div style="display: flex; gap: 15px;">
+                <span>Secure Payments</span>
+                <span>Free Shipping Over €100</span>
+                <span>30-Day Returns</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
